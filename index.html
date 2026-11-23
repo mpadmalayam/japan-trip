@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japan 2026 Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one quiet phone column, white space over boxes; hairline dividers; a fixed bottom tab bar for one-handed use. One accent (shu red) only for what needs action. */
+:root{
+  --bg:#FFFFFF; --ink:#16181D; --muted:#7A7F8A; --line:#ECEDEF; --soft:#F6F6F7;
+  --accent:#C8402A; --accent-soft:#FBEDEA; --ok:#2F7D55;
+  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --nav-h:64px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#111214;--ink:#ECEDEF;--muted:#8D929C;--line:#24262B;--soft:#1A1B1F;--accent:#F0735C;--accent-soft:#2E1C19;--ok:#6CC596;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#111214;--ink:#ECEDEF;--muted:#8D929C;--line:#24262B;--soft:#1A1B1F;--accent:#F0735C;--accent-soft:#2E1C19;--ok:#6CC596;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-text-size-adjust:100%;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px)}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+header.top{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px 4px}
+.kicker{font:500 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 34px/1.1 var(--f-display);margin:8px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.route{color:var(--muted);font-size:13px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+section.view{display:none;padding-top:20px}
+section.view.on{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+section.view>*,.sub>*{min-width:0}
+.sub{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);scroll-margin-top:16px}
+h2{font:700 22px/1.25 var(--f-display);margin:28px 0 4px;text-wrap:balance}
+section.view>h2:first-child,.sub>h2:first-child,section.view>.spread:first-child h2{margin-top:4px}
+h3{font:600 16px/1.35 var(--f-body);margin:0}
+.card{padding:18px 0;border-top:1px solid var(--line)}
+.card.alert h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:2px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;font:500 12px/1 var(--f-body);white-space:nowrap;color:var(--muted)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-booked{color:var(--ok)} .p-todo{color:var(--accent)} .p-info,.p-warn{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.big{font:700 56px/1 var(--f-display);letter-spacing:-.02em;margin:10px 0 6px}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:10px 0}
+.tl .t{font:500 12px/1.7 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tl li.key .t{color:var(--accent)}
+.tl li.key .w{font-weight:500}
+.notes{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--ink)}
+.notes li::marker{color:var(--muted)}
+details.day{border-top:1px solid var(--line)}
+details.day>summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:40px 1fr 20px;gap:14px;align-items:center;min-height:64px}
+details.day>summary::-webkit-details-marker{display:none}
+.dnum{font:700 22px/1 var(--f-display);text-align:left}
+.dnum small{display:block;font:500 10px/1.6 var(--f-mono);color:var(--muted);letter-spacing:.08em}
+details.day .body{padding:0 0 20px 54px}
+@media (max-width:420px){details.day .body{padding-left:0}}
+.chev{color:var(--muted);transition:transform .15s;font-size:20px;line-height:1}
+details[open] .chev{transform:rotate(90deg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px}
+.chips::-webkit-scrollbar{display:none}
+.chips button,.subnav a{flex:0 0 auto;font:500 14px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips button span{font-family:var(--f-mono);font-size:12px;color:inherit;opacity:.6;margin-left:6px}
+.subnav{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 4px;padding:0 20px 4px;scrollbar-width:none}
+.jp{font-family:var(--f-jp)}
+.addr-jp{font:700 20px/1.55 var(--f-jp);margin:12px 0 4px;word-break:break-all}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.grid2>.card{border-top:1px solid var(--line)}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.check{list-style:none;margin:8px 0 0;padding:0}
+.check li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 0;align-items:start}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--muted);border-radius:50%;cursor:pointer;display:grid;place-content:center}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:6px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check label{cursor:pointer}
+.check li.done label{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.due{font:500 12px var(--f-mono);color:var(--accent);display:block;margin-top:3px}
+.check li.done .due{color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:12px 8px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0}
+.phr div{padding:12px 0;border-top:1px solid var(--line)}
+.phr div:first-child{border-top:0}
+.phr .jp{font-size:19px;font-weight:700;margin:2px 0}
+.btn{font:500 14px var(--f-body);border:1px solid var(--line);color:var(--ink);background:var(--bg);min-height:40px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.show{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 28px) 28px calc(env(safe-area-inset-bottom) + 28px);gap:16px}
+.show.on{display:flex}
+.show .jp{font-size:32px;line-height:1.5;font-weight:700;word-break:break-all}
+.flow{counter-reset:s;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.flow li{counter-increment:s;position:relative;padding-left:38px;min-height:24px}
+.flow li::before{content:counter(s);position:absolute;left:0;top:0;font:500 12px/22px var(--f-mono);text-align:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);color:var(--muted)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
+nav.tabs button{border:0;background:none;color:var(--muted);font:500 11px/1 var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected="true"]{color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.gform{display:flex;gap:8px;margin-top:10px}
+.gform input{flex:1;min-width:0;font:16px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.gform input::placeholder{color:var(--muted)}
+.gform input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:transparent}
+.gform .btn{flex:0 0 auto;min-height:44px}
+.gperson{padding:18px 0;border-top:1px solid var(--line)}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gname{font:700 19px/1.3 var(--f-display)}
+.gcount{font:500 12px var(--f-mono);color:var(--muted)}
+.glist{list-style:none;margin:8px 0 0;padding:0}
+.glist li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;padding:9px 0}
+.glist li.done .gtext{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.gwhere{display:block;font-size:13px;color:var(--muted)}
+.xbtn{border:0;background:none;color:var(--muted);font:500 13px var(--f-body);cursor:pointer;padding:4px 6px;min-height:32px}
+.xbtn:hover{color:var(--accent)}
+.gtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+textarea.gio{width:100%;min-height:120px;font:13px var(--f-mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.gchk:checked::after{content:"";width:6px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.gempty{color:var(--muted);padding:24px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Nov 27 – Dec 7, 2026 · 2 travelers</div>
+  <h1>Japan 2026</h1>
+  <div class="route">Tokyo → Hakone → Kyoto → Nara → Osaka → Tokyo</div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist"><button role="tab" data-v="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button><button role="tab" data-v="days"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Trip</span></button><button role="tab" data-v="stays"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12"/><path d="M9 20v-6h6v6"/></svg><span>Hotels</span></button><button role="tab" data-v="prep"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Checklist</span></button><button role="tab" data-v="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Guide</span></button><button role="tab" data-v="gifts"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5 7 4.5 7 6.5S10 8.5 12 8.5c2 0 5 0 5-2s-3.5-1.5-5 2z"/></svg><span>Presents</span></button></div></nav>
+
+<main class="wrap">
+  <section class="view" id="v-today"></section>
+  <section class="view" id="v-days"></section>
+  <section class="view" id="v-stays"></section>
+  <section class="view" id="v-prep"></section>
+  <section class="view" id="v-gifts"></section>
+  <section class="view" id="v-guide">
+    <h2>Guide</h2>
+    <div class="subnav"><a href="#arrive">Entry &amp; tax-free</a><a href="#shop">Shopping</a><a href="#info">Japan basics</a></div>
+    <div class="sub" id="v-arrive"></div>
+    <div class="sub" id="v-shop"></div>
+    <div class="sub" id="v-info"></div>
+  </section>
+</main>
+
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Address for the driver">
+  <div class="muted">Please take me to this address · <span class="jp">この住所までお願いします</span></div>
+  <div class="jp" id="showJp"></div>
+  <div class="muted" id="showEn"></div>
+  <button class="btn primary" id="showClose" style="align-self:flex-start">Close</button>
+</div>
+
+<script>
+const STAYS=[
+ {id:'gracery',name:'Hotel Gracery Shinjuku',dates:'Nov 27–29 · 2 nights',en:'1-19-1 Kabukicho, Shinjuku-ku, Tokyo 160-8466',jp:'〒160-8466 東京都新宿区歌舞伎町1-19-1 ホテルグレイスリー新宿',tel:'',notes:['Check-in 2 PM, check-out 11 AM.','Nov 28 evening: send main suitcases to NOHGA Kyoto from the front desk (Yamato waybill).']},
+ {id:'yama',name:'Yama no Chaya (ryokan)',dates:'Nov 29 · 1 night · dinner + breakfast',en:'171 Tonosawa, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0315',jp:'〒250-0315 神奈川県足柄下郡箱根町塔之澤171 山の茶屋',tel:'',notes:['Across a suspension bridge and up a steep slope. Taxi from Hakone-Yumoto is easiest.','Inbound + outbound luggage forwarding offered for a small fee — book with the ryokan.','Leave before the 10 AM check-out for Hikari 637.']},
+ {id:'nohgak',name:'NOHGA Hotel Kiyomizu Kyoto',dates:'Nov 30 – Dec 3 · 3 nights',en:'4-450-1 Gojobashi-Higashi, Higashiyama-ku, Kyoto 605-0846',jp:'〒605-0846 京都府京都市東山区五条橋東4-450-1 NOHGA HOTEL 清水 京都',tel:'+81-75-323-7120',notes:['Main suitcases arrive here Nov 30 from Shinjuku.','Dec 1 evening: send main suitcases on to HOTEL THE LEBEN OSAKA.','7 min walk to Keihan Kiyomizu-Gojo Station.']},
+ {id:'leben',name:'HOTEL THE LEBEN OSAKA',dates:'Dec 3–5 · 2 nights',en:'2-2-15 Minamisemba, Chuo-ku, Osaka 542-0081',jp:'〒542-0081 大阪府大阪市中央区南船場2-2-15 HOTEL THE LEBEN OSAKA',tel:'+81-6-6263-1111',notes:['Suitcases arrive Dec 2 — confirm they will hold them before check-in.','Dec 4: send main suitcases to NOHGA Hotel Ueno Tokyo.','Near Nagahoribashi / Shinsaibashi.']},
+ {id:'nohgau',name:'NOHGA Hotel Ueno Tokyo',dates:'Dec 5–7 · 2 nights',en:'2-21-10 Higashiueno, Taito-ku, Tokyo 110-0015',jp:'〒110-0015 東京都台東区東上野2-21-10 NOHGA HOTEL UENO TOKYO',tel:'+81-3-5816-0211',notes:['Dec 5: check in after dinner; suitcases arrive from Osaka that day.','Walk or short taxi to Keisei-Ueno for the Skyliner.']},
+ {id:'sushi',name:'Sushi Tokyo Ten, Shibuya',dates:'Dec 5 · 6:30 PM omakase',en:'Shibuya Stream 3F, 3-21-3 Shibuya, Shibuya-ku, Tokyo 150-0002',jp:'〒150-0002 東京都渋谷区渋谷3-21-3 渋谷ストリーム3F SUSHI TOKYO TEN',tel:'03-6427-5076',notes:['5–10 min walk from Shibuya Station.']}
+];
+const BOOKINGS=[
+ ['Nov 27','Narita arrival 3:30 PM','Flight','booked'],
+ ['Nov 27','Narita Express → Shinjuku','Train · buy on arrival','info'],
+ ['Nov 28','teamLab Planets (Toyosu), evening slot','Timed entry','booked'],
+ ['Nov 29','Romancecar Shinjuku → Hakone-Yumoto ~8:00 AM','Reserved seats','booked'],
+ ['Nov 29–30','Hakone Freepass, 2-day Hakone Area Only','Keep the QR / voucher handy','booked'],
+ ['Nov 29','Yama no Chaya luggage forwarding','Book with the ryokan','todo'],
+ ['Nov 30','Hikari 637 Odawara 10:11 → Kyoto 12:12','SmartEX · 2 seats','booked'],
+ ['Dec 5','Shinkansen Shin-Osaka 10:57 AM → Tokyo','Get off at Shinagawa (~1:20 PM)','booked'],
+ ['Dec 5','SHIBUYA SKY 2:00 PM','Timed entry','booked'],
+ ['Dec 5','Sushi Tokyo Ten 6:30 PM','Omakase','booked'],
+ ['Dec 7','Keisei Skyliner Keisei-Ueno → Narita (~12:30 PM)','Reserve ahead','todo'],
+ ['Dec 7','Flight from Narita 5:25 PM','Confirm terminal','booked']
+];
+const DAYS=[
+ {d:'2026-11-27',n:1,title:'Arrive · Shinjuku',base:'Tokyo',stay:'gracery',sum:'Narita → Shinjuku, settle in, Omoide Yokocho and a whisky bar if energy allows.',
+  tl:[['3:30 PM','Land at Narita. Joint Kiosk with your Visit Japan Web QR + passport.',1],['~5:00 PM','Narita Express to Shinjuku.'],['~6:30 PM','Check in at Hotel Gracery Shinjuku.'],['~7:30 PM','Omoide Yokocho dinner, then BAR LIVET, Zoetrope or Shinjuku Whisky Salon.']],
+  notes:['At check-in, ask the desk for a Yamato waybill and the pickup cut-off for tomorrow evening.','Add the landing-permit sticker details to Visit Japan Web tonight.']},
+ {d:'2026-11-28',n:2,title:'East Tokyo',base:'Tokyo',stay:'gracery',sum:'Asakusa, Kappabashi, Akihabara, teamLab Planets after dark.',
+  tl:[['~8:00 AM','Leave Shinjuku after breakfast.'],['8:45–10:00','Asakusa: Kaminarimon, Nakamise, Senso-ji.'],['10:00–12:30','Kappabashi: ceramics, tea ware, wooden utensils, knives, coffee gear (Dengama, Union).'],['12:30–1:30','Lunch — TBD.'],['1:30–4:30','Akihabara: BEEP, Super Potato, Animate, Yodobashi Akiba.'],['~5:00 PM','teamLab Planets — booked. Check slot on ticket.',1],['7:30 PM','Dinner — TBD.']],
+  notes:['Tonight: hand main suitcases to the Gracery front desk → NOHGA Hotel Kiyomizu Kyoto, delivery Nov 30.','Pack two nights in the Hakone bag (Nov 29–30).']},
+ {d:'2026-11-29',n:3,title:'Hakone loop · ryokan',base:'Hakone',stay:'yama',sum:'Romancecar, Lake Ashi, Owakudani, Gora, then onsen and kaiseki.',
+  tl:[['~7:15 AM','Check out of Gracery.'],['~8:00 AM','Romancecar → Hakone-Yumoto — booked.',1],['~9:20 AM','Hakone-Yumoto. Bags per the Yama no Chaya luggage booking. Freepass booked — have it ready.'],['~9:45 AM','Tozan bus → Moto-Hakone.'],['~10:30 AM','Hakone Shrine + lakeside.'],['~11:30 AM','Sightseeing cruise → Togendai.'],['~12:30 PM','Ropeway → Owakudani (lunch TBD).'],['1:00–2:15','Owakudani, black eggs; ropeway to Sounzan.'],['~2:30 PM','Cable car → Gora, Tozan Railway down.'],['~4:00 PM','Arrive Yama no Chaya. Onsen, kaiseki, stay in.',1]],
+  notes:['Check Hakone Navi live status in the morning. If ropeway or cruise is closed, use buses and protect the 4 PM arrival.','Ropeway runs 9:00 AM–5:00 PM.']},
+ {d:'2026-11-30',n:4,title:'To Kyoto · Higashiyama',base:'Kyoto',stay:'nohgak',sum:'Hikari to Kyoto, pottery streets, Kiyomizu-dera at sunset and its last illumination night, Jojuin, Gion.',
+  tl:[['~8:15 AM','Early breakfast, leave the ryokan.'],['10:11 AM','Hikari 637 Odawara → Kyoto 12:12 — booked.',1],['12:30–1:15','Taxi to NOHGA (~10 min), drop bags. Suitcases should be there.'],['1:15–2:15','Lunch — TBD.'],['2:30–3:00','Kyoto Ceramic Center (Gojozaka).'],['3:00–4:10','Chawanzaka, Sannenzaka, Ninenzaka on foot.'],['4:15 PM','Kiyomizu-dera before ~4:45 sunset; final 2026 night viewing.',1],['6:00 PM','Jojuin Garden night session opens.'],['~6:45 PM','Walk down to Gion; dinner TBD.']],
+  notes:['Very crowded evening. If running late, taxi straight to Gojozaka.']},
+ {d:'2026-12-01',n:5,title:'Arashiyama · craft museum',base:'Kyoto',stay:'nohgak',sum:'Early Arashiyama, then Kyoto Museum of Crafts and Design.',
+  tl:[['7:00 AM','Leave hotel (taxi → Kyoto Stn → JR Sagano Line).'],['~7:45 AM','Bamboo Grove before the crowds.'],['8:30 AM','Tenryu-ji, Sogenchi garden.'],['~9:30 AM','Cloud Dragon painting (autumn exhibition to Dec 6).'],['~10:00 AM','Okochi Sanso — matcha included.'],['~11:30 AM','Togetsukyo / Katsura River.'],['~12:00 PM','Lunch — TBD.'],['~1:30 PM','Randen + Tozai Line to Okazaki (45–60 min).'],['2:30–5:00','Kyoto Museum of Crafts and Design — arrive 2:30–3:00, stay until ~5:00.'],['Evening','Send suitcases to Osaka (see note). Dinner TBD.',1]],
+  notes:['Tonight: NOHGA front desk → HOTEL THE LEBEN OSAKA, arriving Dec 2. Keep a small bag for Dec 1–3.']},
+ {d:'2026-12-02',n:6,title:'Fushimi Inari · Tofuku-ji · tea',base:'Kyoto',stay:'nohgak',sum:'Early shrine walk, autumn Tofuku-ji, Kawai Kanjiro, slow Gion, Ippodo.',
+  tl:[['6:30 AM','Walk to Kiyomizu-Gojo, Keihan south.'],['7:00–8:10','Fushimi Inari: Senbon Torii to Okusha. Skip the summit.'],['8:30–10:30','Tofuku-ji: Tsutenkyo, Kaizando, Hojo Garden.',1],['~10:45','Coffee — TBD.'],['11:40–1:00','Kawai Kanjiro\'s House. Go slowly.'],['1:00–2:00','Lunch — TBD.'],['2:00–3:20','Slow Higashiyama / Gion wander.'],['3:30–4:30','Ippodo Tea main store / Kaboku tearoom (last call 4:30).',1],['Evening','Pontocho / Kamo River; dinner TBD.']],
+  notes:['Tsutenkyo: staff usually ask you not to stop for photos on the bridge in peak season — shoot from the side viewing areas.']},
+ {d:'2026-12-03',n:7,title:'Nara → Osaka',base:'Osaka',stay:'leben',sum:'Todai-ji, Kasuga Taisha, Naramachi, then Dotonbori.',
+  tl:[['~8:00 AM','Check out with day bags only.'],['~8:15–9:15','Kintetsu Kyoto → Kintetsu-Nara.'],['9:30–10:00','Nara Park from the Kofuku-ji side.'],['10:00–11:30','Todai-ji Daibutsuden.'],['11:45–12:45','Kasuga Taisha.'],['1:00–2:00','Lunch — TBD.'],['2:00–3:45','Naramachi.'],['~4:15 PM','Kintetsu → Osaka-Namba.'],['~5:00 PM','Check in at THE LEBEN; suitcases waiting.'],['6:00 PM','Dotonbori, Ebisubashi, Hozenji Yokocho.']],notes:[]},
+ {d:'2026-12-04',n:8,title:'Osaka · denim, watches, vinyl',base:'Osaka',stay:'leben',sum:'Osaka Castle, Kuromon, Den Den Town, then the main shopping block.',
+  tl:[['~8:30 AM','Leave hotel.'],['9:00–10:45','Osaka Castle.'],['11:15–12:15','Kuromon Market.'],['12:30–2:00','Den Den Town / Nipponbashi (cap 90 min).'],['2:15–5:30','Horie, Kitahorie, Amemura, Shinsaibashi: selvedge denim, vintage watches, vintage clothing, vinyl.',1],['Evening','Shinsaibashi → Namba; dinner TBD.']],
+  notes:['Today: send suitcases to NOHGA Hotel Ueno Tokyo (arrives Dec 5).','Compare today, decide tomorrow morning.']},
+ {d:'2026-12-05',n:9,title:'Osaka → Tokyo · Shibuya',base:'Tokyo',stay:'nohgau',sum:'Short Osaka morning, 10:57 Shinkansen, SHIBUYA SKY at 2:00, Harajuku if time permits, Sushi Tokyo Ten.',
+  tl:[['~8:00 AM','Breakfast, check out. Suitcases go straight to NOHGA Ueno.'],['8:30–9:30','Coffee, short last walk around Minamisemba.'],['~9:30 AM','Midosuji Line → Shin-Osaka (~15 min).'],['10:00–10:45','Buffer: ekiben, find the platform.'],['10:57 AM','Shinkansen — booked. Get off at SHINAGAWA (~1:20 PM; check ticket).',1],['1:20–1:45','JR Yamanote Shinagawa → Shibuya (~13 min), walk to Scramble Square.'],['2:00 PM','SHIBUYA SKY — booked. Allow 60–75 min.',1],['3:15–6:00','If time permits: Harajuku (1 stop). Meiji Jingu closes 4:00 PM — only if out of SKY by ~3:00. Else Omotesando / Cat Street / Ura-Harajuku.'],['~6:10 PM','Back to Shibuya, walk to Shibuya Stream.'],['6:30 PM','Sushi Tokyo Ten — omakase, Shibuya Stream 3F.',1],['After','Ginza Line to Ueno (~30 min), check in.']],
+  notes:['Day bags only. Large bags are not allowed up to SHIBUYA SKY — coin lockers at the station if needed.','A ticket to Tokyo normally lets you exit at Shinagawa; if the gate refuses it, use the staffed window.']},
+ {d:'2026-12-06',n:10,title:'Fujikawaguchiko · Nakano · Koenji',base:'Tokyo',stay:'nohgau',sum:'Day trip to Lake Kawaguchi for Fuji, back by ~3:30, then vintage watches at Nakano Broadway and Koenji.',
+  tl:[['~7:30 AM','Leave Ueno; JR Yamanote → Shinjuku (~25 min). Breakfast on the way.'],['8:30 AM','Depart for Fujikawaguchiko. Confirm departure point (Busta Shinjuku for the bus) and seats.',1],['10:30–1:30','Lake Kawaguchi north shore / Oishi Park for Fuji views; hoto noodles for lunch.'],['~3:30 PM','Back in Shinjuku. Sunday traffic into Tokyo can add an hour+ by bus.',1],['4:00–6:00','JR Chuo → Nakano (5 min). Broadway 3F: Jackroad, Belle Monde, Ippuukishi. Shops close ~7–8 PM.',1],['6:15–8:00','Koenji: vintage clothing, records, dinner.'],['Evening','Back to Ueno (~35 min). Pack tax-free goods + receipts.']],
+  notes:['Fuji is clearest in the morning; check the forecast the night before.','Inoue Hamono is closed Sundays — it moves to Monday morning.']},
+ {d:'2026-12-07',n:11,title:'Departure',base:'Narita',stay:null,sum:'Inoue Hamono woodworking tools, Skyliner, tax refund at Narita before check-in.',
+  tl:[['8:00–9:00','Breakfast, check out, leave bags at NOHGA.'],['9:00–11:15','Inoue Hamono (woodworking tools), 3-17-8 Tatekawa, Sumida. Oedo Line Ueno-Okachimachi → Morishita + 10 min walk.',1],['11:15–noon','Collect bags; passport + receipts check.'],['~12:30 PM','Keisei Skyliner (~41–45 min).'],['~1:15–2:00','Narita: tax-refund customs FIRST, then check-in.',1],['5:25 PM','Flight departs.']],
+  notes:['Do not check any bag with tax-free goods before the customs step.','Chisels, blades and saws cannot go in carry-on: do the refund step, then move them into the checked bag before check-in.','Confirm Inoue Hamono\'s Monday hours before the trip.']}
+];
+const PREP=[
+ {id:'vjwacct',due:'2026-11-21',t:'Visit Japan Web: create account',g:'Before you fly'},
+ {id:'vjw',due:'2026-11-24',t:'Visit Japan Web: add companion, register trip, fill arrival card + customs for each traveler, show the QR codes',g:'Before you fly'},
+ {id:'evisa',due:'2026-11-24',t:'Test displaying the eVISA "Visa issuance notice" live on your phone (log-in works, timer counts down)',g:'Before you fly'},
+ {id:'mailk',due:'2026-11-24',t:'Email NOHGA Kiyomizu Kyoto: suitcases arriving by courier Nov 30, please hold',g:'Before you fly'},
+ {id:'maill',due:'2026-11-24',t:'Email HOTEL THE LEBEN OSAKA: suitcases arriving Dec 2 (a day early), please hold',g:'Before you fly'},
+ {id:'yama',due:'2026-11-24',t:'Book Yama no Chaya inbound / outbound luggage forwarding; confirm fee and cut-off',g:'Before you fly'},
+ {id:'sky',due:'2026-11-25',t:'Reserve the Dec 7 Keisei Skyliner',g:'Before you fly'},
+ {id:'usdocs',due:'2026-11-25',t:'Check US re-entry documents are valid for Dec 7 (passport, plus visa / I-797 / green card as applicable)',g:'Before you fly'},
+ {id:'mpc',due:'2026-11-26',t:'US citizen or green-card holder? Install CBP Mobile Passport Control for the return',g:'Before you fly'},
+ {id:'ic',due:'2026-11-26',t:'Add a Suica / IC card to your phone wallet; tell your bank and card issuers about travel',g:'Before you fly'},
+ {id:'shot',due:'2026-11-26',t:'Screenshot the VJW QR codes as backup (the eVISA notice must still be shown live)',g:'Before you fly'},
+ {id:'chk',due:'2026-11-27',t:'At US check-in: show the eVISA notice live on your phone',g:'Travel days'},
+ {id:'kiosk',due:'2026-11-27',t:'Narita: Joint Kiosk with VJW QR + passport',g:'Travel days'},
+ {id:'land',due:'2026-11-27',t:'Add landing-permit sticker details to Visit Japan Web',g:'Travel days'},
+ {id:'fw1',due:'2026-11-28',t:'Evening: suitcases Gracery → NOHGA Kyoto (delivery Nov 30)',g:'Travel days'},
+ {id:'fw2',due:'2026-12-01',t:'Evening: suitcases NOHGA Kyoto → THE LEBEN Osaka (delivery Dec 2)',g:'Travel days'},
+ {id:'fw3',due:'2026-12-04',t:'Suitcases THE LEBEN → NOHGA Hotel Ueno (delivery Dec 5)',g:'Travel days'},
+ {id:'pack',due:'2026-12-06',t:'Pack all tax-free goods with their receipts in carry-on; nothing used or opened',g:'Before you leave Japan'},
+ {id:'inoue',due:'2026-11-25',t:'Check Inoue Hamono Monday opening hours (visit Dec 7 morning)',g:'Before you fly'},
+ {id:'fuji',due:'2026-11-25',t:'Book Fujikawaguchiko transport for Dec 6, 8:30 AM (bus seats sell out)',g:'Before you fly'},
+ {id:'term',due:'2026-12-06',t:'Confirm Narita terminal and airline check-in cut-off',g:'Before you leave Japan'},
+ {id:'refund',due:'2026-12-07',t:'Narita: tax-refund customs confirmation BEFORE check-in and security',g:'Before you leave Japan'},
+ {id:'claim',due:'2026-12-07',t:'Claim the refund: cash kiosk, or card / online as each store instructed',g:'Before you leave Japan'},
+ {id:'mpc2',due:'2026-12-07',t:'On landing in the US: submit Mobile Passport Control (if eligible), declare purchases over your allowance',g:'Back in the US'}
+];
+const PHRASES=[
+ ['Tax-free, please.','免税でお願いします。','Menzei de onegai shimasu.'],
+ ['Can I try this on?','試着してもいいですか?','Shichaku shite mo ii desu ka?'],
+ ['Can you hem these (jeans)?','裾上げできますか?','Susoage dekimasu ka?'],
+ ['Has this watch been overhauled?','この時計はオーバーホール済みですか?','Kono tokei wa ōbāhōru-zumi desu ka?'],
+ ['Is there a warranty?','保証はありますか?','Hoshō wa arimasu ka?'],
+ ['Can I pay by card?','カードで払えますか?','Kādo de haraemasu ka?'],
+ ['Please send this luggage to this hotel.','この荷物をこのホテルまで送ってください。','Kono nimotsu o kono hoteru made okutte kudasai.'],
+ ['Two people, reservation under …','予約した…です。二人です。','Yoyaku shita … desu. Futari desu.'],
+ ['Where is the station?','駅はどこですか?','Eki wa doko desu ka?'],
+ ['Thank you very much.','ありがとうございます。','Arigatō gozaimasu.']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={};
+try{store=JSON.parse(localStorage.getItem('jp26')||'{}')}catch(e){store={}}
+if(!('vjwacct' in store))store.vjwacct=true;
+function save(){try{localStorage.setItem('jp26',JSON.stringify(store))}catch(e){}}
+function jstToday(){const n=new Date(Date.now()+9*3600e3);return n.toISOString().slice(0,10)}
+function fmt(iso){const d=new Date(iso+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
+const stay=id=>STAYS.find(s=>s.id===id);
+
+function dayCard(D,open){
+  const s=D.stay?stay(D.stay):null;
+  return `<details class="day" ${open?'open':''} id="day-${D.n}"><summary><div class="dnum">${D.n}<small>${fmt(D.d).split(',')[0].toUpperCase()}</small></div><div><h3>${esc(D.title)}</h3><div class="small muted">${fmt(D.d)} · ${esc(D.base)}</div></div><span class="chev" aria-hidden="true">›</span></summary>
+  <div class="body"><p class="small" style="margin:0">${esc(D.sum)}</p>
+  <ul class="tl">${D.tl.map(r=>`<li class="${r[2]?'key':''}"><span class="t">${esc(r[0])}</span><span class="w">${esc(r[1])}</span></li>`).join('')}</ul>
+  ${D.notes.length?`<ul class="notes small">${D.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+  ${s?`<div class="spread small" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><span>Tonight: <b>${esc(s.name)}</b></span><button class="btn" data-show="${s.id}">Show address to driver</button></div>`:''}
+  </div></details>`;
+}
+
+function renderToday(sel){
+  const t=jstToday(), first=DAYS[0].d, last=DAYS[DAYS.length-1].d;
+  let html='';
+  const pick=sel||(t<first?null:(t>last?null:t));
+  if(!sel && t<first){
+    const n=Math.round((new Date(first)-new Date(t))/864e5);
+    const open=PREP.filter(p=>!store[p.id]&&p.g==='Before you fly');
+    html+=`<div style="padding:8px 0 20px"><div class="kicker">Countdown</div><div class="big">${n} day${n===1?'':'s'}</div><div class="muted">until you land at Narita · Fri Nov 27, 3:30 PM</div></div>`;
+    html+=`<div class="card alert"><div class="spread"><h3>Still to do before you fly</h3><span class="pill p-todo">${open.length} open</span></div>${open.length?`<ul class="notes small">${open.map(p=>`<li>${esc(p.t)}<span class="due">by ${fmt(p.due)}</span></li>`).join('')}</ul>`:'<p class="small muted">All done.</p>'}<p class="small" style="margin-bottom:0"><a href="#prep">Open the full checklist</a></p></div>`;
+  } else if(!sel && t>last){
+    html+=`<div class="card"><h3>Trip complete</h3><p class="small muted">Okaerinasai. Remember the US customs declaration for anything over your allowance.</p></div>`;
+  }
+  const D=DAYS.find(x=>x.d===pick)||(sel?null:null);
+  html+=`<div><div class="kicker" style="margin:20px 0 10px">${D?'Day':'Preview a day'}</div><div class="chips" role="group" aria-label="Choose a day">${DAYS.map(x=>`<button data-day="${x.d}" aria-pressed="${D&&x.d===D.d}">${fmt(x.d).slice(5)}<span>${x.n}</span></button>`).join('')}</div></div>`;
+  if(D){
+    const today=PREP.filter(p=>p.due===D.d);
+    if(today.length) html+=`<div class="card alert"><h3>Today's tasks</h3><ul class="check" style="margin-top:6px">${today.map(chk).join('')}</ul></div>`;
+    html+=dayCard(D,true);
+  }
+  $('#v-today').innerHTML=html;
+}
+function chk(p){const d=!!store[p.id];return `<li class="${d?'done':''}"><input type="checkbox" id="c-${p.id}" data-c="${p.id}" ${d?'checked':''}><label for="c-${p.id}">${esc(p.t)}<span class="due">${fmt(p.due)}</span></label></li>`}
+
+function renderDays(){
+  $('#v-days').innerHTML=`<h2>Trip</h2><p class="small muted" style="margin:0 0 12px">Tap a day to open it. Red times are bookings or key moments.</p>`+DAYS.map(D=>dayCard(D,false)).join('');
+}
+function renderStays(){
+  $('#v-stays').innerHTML=`<h2>Hotels</h2>`+STAYS.map(s=>`<div class="card"><div class="spread"><h3>${esc(s.name)}</h3><span class="pill p-booked">Booked</span></div><div class="small muted">${esc(s.dates)}</div><div class="addr-jp">${esc(s.jp)}</div><div class="small">${esc(s.en)}${s.tel?` · tel <span style="font-family:var(--f-mono)">${esc(s.tel)}</span>`:''}</div><ul class="notes small">${s.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="btn primary" data-show="${s.id}">Show to taxi driver</button><button class="btn" data-copy="${esc(s.jp)}">Copy Japanese address</button></div></div>`).join('')
+  +`<h2>Bookings &amp; tickets</h2><div class="card tbl"><table><thead><tr><th>Date</th><th>What</th><th>Status</th></tr></thead><tbody>${BOOKINGS.map(b=>`<tr><td style="font-family:var(--f-mono);font-size:12px;white-space:nowrap">${b[0]}</td><td>${esc(b[1])}<div class="small muted">${esc(b[2])}</div></td><td><span class="pill ${b[3]==='booked'?'p-booked':b[3]==='todo'?'p-todo':'p-info'}">${b[3]==='booked'?'Booked':b[3]==='todo'?'To do':'On the day'}</span></td></tr>`).join('')}</tbody></table></div>
+  <h2>Luggage forwarding</h2><div class="card tbl"><table><thead><tr><th>Send</th><th>From → to</th><th>Arrives</th></tr></thead><tbody>
+  <tr><td>Nov 28 eve</td><td>Gracery Shinjuku → NOHGA Kyoto</td><td>Nov 30</td></tr>
+  <tr><td>Nov 29–30</td><td>Yama no Chaya in / out (book with ryokan)</td><td>—</td></tr>
+  <tr><td>Dec 1 eve</td><td>NOHGA Kyoto → THE LEBEN Osaka</td><td>Dec 2</td></tr>
+  <tr><td>Dec 4</td><td>THE LEBEN → NOHGA Ueno</td><td>Dec 5</td></tr>
+  <tr><td>Dec 7</td><td>Carry everything to Narita (tax-free goods must be shown)</td><td>—</td></tr></tbody></table>
+  <ol class="flow small"><li>Ask the front desk for a Yamato (TA-Q-BIN) waybill and the day's pickup cut-off.</li><li>Fill in the next hotel's name, address and phone (copy from the hotel cards above), the guest name exactly as booked and the check-in date.</li><li>Pay at the desk — roughly ¥2,000–3,000 per suitcase by size. Photograph the receipt and tracking number.</li><li>Keep passports, the phone with your eVISA, cash, laptops, medication, power banks and fragile items with you.</li></ol></div>`;
+}
+function renderPrep(){
+  const groups=[...new Set(PREP.map(p=>p.g))];
+  const done=PREP.filter(p=>store[p.id]).length;
+  $('#v-prep').innerHTML=`<div class="spread"><h2>Forms &amp; deadlines</h2><span class="pill p-info">${done} / ${PREP.length} done</span></div><p class="small muted" style="margin:0">Ticks are saved in this browser only.</p>`+groups.map(g=>`<div class="card"><h3>${esc(g)}</h3><ul class="check" style="margin-top:6px">${PREP.filter(p=>p.g===g).map(chk).join('')}</ul></div>`).join('')
+  +`<div class="card"><h3>Returning to the US</h3><ul class="notes small"><li><b>US citizens and green-card holders:</b> the free CBP Mobile Passport Control app lets you submit your passport details and customs answers after landing at participating airports and use the MPC lane.</li><li><b>Other statuses (e.g. work visa):</b> carry the documents your status needs for re-entry and follow the regular CBP line.</li><li>Declare goods bought abroad at US customs. Keep the watch and denim receipts handy.</li><li>The ¥3,000 Japan departure tax (since July 2026) is normally already included in your airfare.</li></ul></div>`;
+}
+function renderArrive(){
+  $('#v-arrive').innerHTML=`<h2>Entering Japan</h2>
+  <div class="card"><div class="spread"><h3>1 · eVISA — your permission to enter</h3><span class="pill p-warn">Show live</span></div><ul class="notes small"><li>At US check-in and if asked on arrival, open the <b>Visa issuance notice</b> on the JAPAN eVISA site (<a href="https://www.evisa.mofa.go.jp/index">evisa.mofa.go.jp</a>) or by scanning its QR code.</li><li>The timer in the top right must be counting down. <b>Screenshots and printouts are not valid</b>, so have roaming or Wi-Fi on and your log-in ready.</li><li>The eVISA is single-entry for short-term tourism; travel on the passport it was issued to.</li></ul></div>
+  <div class="card"><div class="spread"><h3>2 · Visit Japan Web — the QR code</h3><span class="pill p-todo">Do now</span></div><p class="small muted" style="margin:6px 0 0">Free and optional, but it replaces the paper arrival card and customs form and is needed for the Joint Kiosks.</p><ol class="flow small"><li>Go to <a href="https://vjw.digital.go.jp/">vjw.digital.go.jp</a> in a browser. There is no official app — ignore look-alikes.</li><li>Create an account, register yourself and add your travel companion.</li><li>Register the trip: arrival Nov 27, Narita, flight number, first hotel Hotel Gracery Shinjuku. Link your visa on the optional screen.</li><li>Fill in the arrival card (immigration) and the customs declaration for each traveler.</li><li>Display the QR code; take a screenshot as a backup.</li><li>At Narita, use a <b>Joint Kiosk</b> (Terminals 1, 2 and 3): scan the QR code and passport; foreign nationals give fingerprints and a face photo. Then customs.</li><li>After landing, add your landing-permit sticker details in VJW so the tax-free features work.</li></ol></div>
+  <h2>Tax-free shopping, new rules</h2>
+  <div class="card alert"><p class="small" style="margin-top:0">For purchases from <b>Nov 1, 2026</b>, you pay the full price including 10% tax in the store and get the tax back at the airport when you leave.</p><ul class="notes small"><li>At least ¥5,000 before tax, at one store on one day. Show your passport, or the VJW tax-free QR code.</li><li>The store sends the purchase record to the system. It shows up in Visit Japan Web — <b>you don't upload receipts yourself</b>; you only register your passport and landing-permit details in VJW.</li><li>Every item on a receipt must be with you, unused, when you leave. One missing item can void that whole receipt.</li><li>Leave Japan within 90 days of purchase.</li></ul></div>
+  <div class="card"><h3>At Narita on Dec 7 — before check-in</h3><ol class="flow small"><li>Go to the departure lobby <b>before checking any bag</b>. Checked bags can't be inspected afterwards.</li><li>Connect to the customs Wi-Fi (pre-security only: T1 4F, T2 3F, T3 2F), open VJW and tap <b>Refund Procedure</b>. Or use a Self Tax Refund kiosk (6 AM–midnight).</li><li>Green result: done. Red result: show the goods to customs.</li><li>Claim the money: yen at a cash refund kiosk (also after security), or by card / QR / bank transfer online as the store explained.</li><li>Then check in and go through security.</li></ol><p class="small muted" style="margin-bottom:0">Allow extra time for this. You arrive about 3+ hours before the 5:25 PM flight.</p></div>`;
+}
+function renderShop(){
+  $('#v-shop').innerHTML=`<h2>Shopping</h2>
+  <div class="card"><div class="spread"><h3>Selvedge denim</h3><span class="pill p-warn">To discuss</span></div><ul class="notes small"><li>Compare fits and fabrics in Osaka (Dec 4) and Harajuku (Dec 6) before buying. One-wash is easier for a first pair.</li><li>Momotaro Jeans Osaka is the current anchor stop. Store list to be finalised.</li><li>Ask about hemming (裾上げ) — many shops do it same day.</li></ul></div>
+  <div class="card"><h3>Vintage watches</h3><div class="grid2" style="margin-top:8px"><div><div class="kicker">Osaka · Dec 4</div><ul class="notes small"><li>Shinsaibashi vintage / pre-owned dealers — e.g. Kamekichi, 3-11-10 Minamisemba (near the hotel)</li><li>BEST VINTAGE Grand Front Osaka (Umeda), if there's time</li></ul></div><div><div class="kicker">Tokyo · Dec 6</div><ul class="notes small"><li>Nakano Broadway 3F: Jackroad, Belle Monde, Ippuukishi and more</li><li>BEST VINTAGE Shinjuku (basement of ISHIDA Shinjuku) as an extra</li></ul></div></div>
+  <h3 style="margin-top:12px">Before you buy</h3><ul class="notes small"><li>Reference, movement, condition, and whether it's been overhauled</li><li>Written warranty and length</li><li>Original parts, papers, box (affects value)</li><li>Price vs. what you saw at the other dealers</li><li>Tax-free: show passport; keep the receipt with the watch in carry-on</li></ul></div>
+  <div class="card"><h3>Woodworking tools</h3><ul class="notes small"><li><b>Inoue Hamono</b>: 3-17-8 Tatekawa, Sumida-ku. Small, family-run, since 1900: chisels, planes, saws, sharpening stones. Specialist and not cheap; tax-free available. Closed Sundays, so the visit is <b>Mon Dec 7, ~9:15–10:45 AM</b>.</li><li>Know roughly what you want (sizes, steel, chisel or plane type); the owner will help you choose.</li><li>Hands (formerly Tokyu Hands) stores carry basic woodworking tools.</li><li>At Narita: refund step first, then put tools in the checked bag. They can't go in carry-on.</li></ul></div>
+  <div class="card"><h3>Also on the list</h3><ul class="notes small"><li>Kappabashi (Nov 28): ceramics, tea ware, knives, coffee gear; some knife shops also stock chisels and whetstones</li><li>Kyoto: Kiyomizu-yaki pottery (Nov 30), Ippodo matcha / gyokuro (Dec 2)</li><li>Vinyl and vintage clothing: Amemura (Osaka), Koenji (Tokyo)</li><li>Retro tech and anime: Akihabara, Den Den Town, Nakano Broadway</li></ul></div>`;
+}
+function renderInfo(){
+  $('#v-info').innerHTML=`<h2>Japan basics</h2>
+  <div class="grid2"><div class="card"><h3>Emergencies</h3><ul class="notes small"><li>Police <b style="font-family:var(--f-mono)">110</b></li><li>Fire / ambulance <b style="font-family:var(--f-mono)">119</b></li><li>JNTO Japan Visitor Hotline (24h, English) <span style="font-family:var(--f-mono)">050-3816-2787</span></li></ul></div>
+  <div class="card"><h3>Money</h3><ul class="notes small"><li>Cards work widely; carry some yen for shrines, small shops and markets.</li><li>7-Eleven and Japan Post ATMs take foreign cards.</li><li>No tipping.</li></ul></div>
+  <div class="card"><h3>Getting around</h3><ul class="notes small"><li>IC card (Suica / ICOCA) for trains, buses and convenience stores.</li><li>Shinkansen: keep SmartEX QR / IC assignment handy.</li><li>Taxis: show the Japanese address from the Hotels tab.</li></ul></div>
+  <div class="card"><h3>Weather</h3><ul class="notes small"><li>Late Nov–early Dec is usually cool and dry; colder mornings and evenings, especially in Hakone.</li><li>Sunset around 4:30–4:45 PM.</li><li>Layers and good walking shoes.</li></ul></div></div>
+  <div class="card"><h3>Phrases</h3><div class="phr" style="margin-top:6px">${PHRASES.map(p=>`<div><div class="small muted">${esc(p[0])}</div><div class="jp">${esc(p[1])}</div><div class="small" style="font-style:italic">${esc(p[2])}</div></div>`).join('')}</div></div>`;
+}
+
+
+// ---- Presents (saved in this browser) ----
+let GIFTS=[];let giftsOK=true;
+try{GIFTS=JSON.parse(localStorage.getItem('jp26gifts')||'[]');if(!Array.isArray(GIFTS))GIFTS=[]}catch(e){GIFTS=[];giftsOK=false}
+function saveGifts(){try{localStorage.setItem('jp26gifts',JSON.stringify(GIFTS));giftsOK=true}catch(e){giftsOK=false}}
+const uid=()=>Math.random().toString(36).slice(2,9);
+function giftsText(){return GIFTS.map(p=>p.name+':\n'+(p.items.length?p.items.map(i=>`  ${i.done?'[x]':'[ ]'} ${i.text}${i.where?' ('+i.where+')':''}`).join('\n'):'  (no ideas yet)')).join('\n\n')}
+function renderGifts(focusId){
+  const total=GIFTS.reduce((n,p)=>n+p.items.length,0), bought=GIFTS.reduce((n,p)=>n+p.items.filter(i=>i.done).length,0);
+  let h=`<div class="spread"><h2>Presents</h2>${total?`<span class="pill ${bought===total?'p-booked':'p-info'}">${bought} / ${total} bought</span>`:''}</div>
+  <p class="small muted" style="margin:0">Add the people you're buying for, then their gift ideas. Tick ideas off once bought. Gifts count toward tax-free: keep the receipts and the goods together.</p>
+  ${giftsOK?'':'<p class="small" style="color:var(--accent)">This browser is not letting the page save. Your list will be lost when you close it; use Copy list to keep a copy.</p>'}
+  <form class="gform" data-gf="person"><label for="gp-new" class="sr" style="position:absolute;left:-9999px">Person's name</label><input id="gp-new" placeholder="Add a person, e.g. Mom" autocomplete="off" maxlength="60"><button class="btn primary" type="submit">Add</button></form>`;
+  if(!GIFTS.length) h+=`<div class="gempty small" style="margin-top:14px">No one on the list yet.</div>`;
+  else h+=`<div style="margin-top:14px">`+GIFTS.map(p=>{const b=p.items.filter(i=>i.done).length;return `<div class="gperson">
+    <div class="ghead"><span class="gname">${esc(p.name)}</span><span><span class="gcount">${p.items.length?b+'/'+p.items.length:''}</span><button class="xbtn" data-gdel="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button></span></div>
+    <ul class="glist">${p.items.map(i=>`<li class="${i.done?'done':''}"><input type="checkbox" class="gchk" id="gi-${i.id}" data-gtog="${p.id}:${i.id}" ${i.done?'checked':''} style="appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--muted);border-radius:50%;cursor:pointer;display:grid;place-content:center;${i.done?'background:var(--ink);border-color:var(--ink)':''}"><label for="gi-${i.id}"><span class="gtext">${esc(i.text)}</span>${i.where?`<span class="gwhere">${esc(i.where)}</span>`:''}</label><button class="xbtn" data-gidel="${p.id}:${i.id}" aria-label="Delete idea">✕</button></li>`).join('')}</ul>
+    <form class="gform" data-gf="item" data-pid="${p.id}"><input id="gi-new-${p.id}" placeholder="Present idea" autocomplete="off" maxlength="120" aria-label="Present idea for ${esc(p.name)}"><input id="gw-new-${p.id}" placeholder="Where" autocomplete="off" maxlength="60" aria-label="Where to buy" style="flex:.7"><button class="btn" type="submit">Add</button></form>
+  </div>`}).join('')+`</div>`;
+  h+=`<div class="card" style="margin-top:12px"><h3>Share or back up</h3><p class="small muted" style="margin:6px 0 0">Your list is saved on this phone only. Copy it to send to your partner, or keep a backup.</p>
+  <div class="gtools"><button class="btn" data-gcopy="text">Copy list</button><button class="btn" data-gcopy="json">Copy backup</button></div>
+  <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Restore from a backup</summary><textarea class="gio" id="gio" placeholder="Paste a backup here"></textarea><div class="gtools"><button class="btn" data-gimport="merge">Add to my list</button><button class="btn" data-gimport="replace">Replace my list</button></div><p class="small muted" id="gmsg" style="margin:6px 0 0"></p></details></div>`;
+  $('#v-gifts').innerHTML=h;
+  if(focusId){const el=document.getElementById(focusId);if(el)el.focus()}
+}
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form.gform'); if(!f)return; e.preventDefault();
+  if(f.dataset.gf==='person'){const v=$('#gp-new').value.trim();if(!v)return;const p={id:uid(),name:v,items:[]};GIFTS.push(p);saveGifts();renderGifts('gi-new-'+p.id);}
+  else{const pid=f.dataset.pid,t=document.getElementById('gi-new-'+pid).value.trim(),w=document.getElementById('gw-new-'+pid).value.trim();if(!t)return;const p=GIFTS.find(x=>x.id===pid);p.items.push({id:uid(),text:t,where:w,done:false});saveGifts();renderGifts('gi-new-'+pid);}
+});
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-gdel]');if(d){const p=GIFTS.find(x=>x.id===d.dataset.gdel);if(d.dataset.confirm){GIFTS=GIFTS.filter(x=>x!==p);saveGifts();renderGifts()}else{d.dataset.confirm='1';d.textContent='Tap again to remove';d.style.color='var(--accent)';setTimeout(()=>{if(d.isConnected){delete d.dataset.confirm;d.textContent='Remove';d.style.color=''}},3000)}return}
+  const di=e.target.closest('[data-gidel]');if(di){const[pid,iid]=di.dataset.gidel.split(':');const p=GIFTS.find(x=>x.id===pid);p.items=p.items.filter(i=>i.id!==iid);saveGifts();renderGifts();return}
+  const c=e.target.closest('[data-gcopy]');if(c){const txt=c.dataset.gcopy==='json'?JSON.stringify(GIFTS):giftsText();const lbl=c.textContent;try{navigator.clipboard.writeText(txt).then(()=>{c.textContent='Copied'},()=>{c.textContent='Copy blocked'})}catch(err){c.textContent='Copy blocked'}setTimeout(()=>{c.textContent=lbl},2000);return}
+  const im=e.target.closest('[data-gimport]');if(im){const m=$('#gmsg');try{const data=JSON.parse($('#gio').value);if(!Array.isArray(data))throw 0;const clean=data.filter(p=>p&&typeof p.name==='string').map(p=>({id:uid(),name:p.name.slice(0,60),items:(Array.isArray(p.items)?p.items:[]).filter(i=>i&&typeof i.text==='string').map(i=>({id:uid(),text:i.text.slice(0,120),where:String(i.where||'').slice(0,60),done:!!i.done}))}));GIFTS=im.dataset.gimport==='replace'?clean:GIFTS.concat(clean);saveGifts();renderGifts()}catch(err){m.textContent='That doesn\'t look like a backup. Paste the text from Copy backup.'}return}
+});
+document.addEventListener('change',e=>{const t=e.target.dataset&&e.target.dataset.gtog;if(t){const[pid,iid]=t.split(':');const it=GIFTS.find(x=>x.id===pid).items.find(i=>i.id===iid);it.done=e.target.checked;saveGifts();renderGifts()}});
+const VIEWS=['today','days','stays','prep','guide','gifts'];
+const SUBS={arrive:'v-arrive',shop:'v-shop',info:'v-info'};
+function go(){
+  const h=(location.hash||'#today').slice(1);
+  const v=SUBS[h]?'guide':(VIEWS.includes(h)?h:'today');
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  if(SUBS[h]){const el=document.getElementById(SUBS[h]);if(el)el.scrollIntoView();}else window.scrollTo(0,0);
+}
+function renderAll(sel){renderToday(sel);renderDays();renderStays();renderPrep();renderArrive();renderShop();renderInfo();renderGifts()}
+let selDay=null;
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('nav.tabs button'); if(tab){location.hash=tab.dataset.v;return}
+  const day=e.target.closest('[data-day]'); if(day){selDay=day.dataset.day;renderToday(selDay);return}
+  const sh=e.target.closest('[data-show]'); if(sh){e.preventDefault();const s=stay(sh.dataset.show);$('#showJp').textContent=s.jp;$('#showEn').textContent=s.en+(s.tel?' · tel '+s.tel:'');$('#show').classList.add('on');$('#showClose').focus();return}
+  if(e.target.id==='showClose'){$('#show').classList.remove('on');return}
+  const cp=e.target.closest('[data-copy]'); if(cp){try{navigator.clipboard.writeText(cp.dataset.copy).then(()=>{cp.textContent='Copied'},()=>{cp.textContent='Copy blocked'})}catch(err){cp.textContent='Copy blocked'}}
+});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){store[c]=e.target.checked;save();renderAll(selDay)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#show').classList.remove('on')});
+window.addEventListener('hashchange',go);
+renderAll();go();
+</script>
+</body>
+</html>
