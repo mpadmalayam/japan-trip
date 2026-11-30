@@ -66,6 +66,8 @@ details.day .body{padding:0 0 20px 54px}
 details[open] .chev{transform:rotate(90deg)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px}
 .chips::-webkit-scrollbar{display:none}
+.daypick{position:sticky;top:0;z-index:10;background:var(--bg);margin:0 -20px;padding:calc(env(safe-area-inset-top) + 6px) 20px 0;border-bottom:1px solid var(--line)}
+.daypick .chips{scroll-behavior:auto}
 .chips button,.subnav a{flex:0 0 auto;font:500 14px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chips button span{font-family:var(--f-mono);font-size:12px;color:inherit;opacity:.6;margin-left:6px}
@@ -194,9 +196,9 @@ const DAYS=[
  {d:'2026-11-30',n:4,title:'To Kyoto · Higashiyama',base:'Kyoto',stay:'nohgak',sum:'Hikari to Kyoto, pottery streets, Kiyomizu-dera at sunset and its last illumination night, Jojuin, Gion.',
   tl:[['~8:15 AM','Early breakfast, leave the ryokan.'],['10:11 AM','Hikari 637 Odawara → Kyoto 12:12 — booked.',1],['12:30–1:15','Taxi to NOHGA (~10 min), drop bags. Suitcases should be there.'],['1:15–2:15','Lunch — TBD.'],['2:30–3:00','Kyoto Ceramic Center (Gojozaka).'],['3:00–4:10','Chawanzaka, Sannenzaka, Ninenzaka on foot.'],['4:15 PM','Kiyomizu-dera before ~4:45 sunset; final 2026 night viewing.',1],['6:00 PM','Jojuin Garden night session opens.'],['~6:45 PM','Walk down to Gion; dinner TBD.']],
   notes:['Very crowded evening. If running late, taxi straight to Gojozaka.']},
- {d:'2026-12-01',n:5,title:'Arashiyama · craft museum',base:'Kyoto',stay:'nohgak',sum:'Early Arashiyama, then Kyoto Museum of Crafts and Design.',
-  tl:[['7:00 AM','Leave hotel (taxi → Kyoto Stn → JR Sagano Line).'],['~7:45 AM','Bamboo Grove before the crowds.'],['8:30 AM','Tenryu-ji, Sogenchi garden.'],['~9:30 AM','Cloud Dragon painting (autumn exhibition to Dec 6).'],['~10:00 AM','Okochi Sanso — matcha included.'],['~11:30 AM','Togetsukyo / Katsura River.'],['~12:00 PM','Lunch — TBD.'],['~1:30 PM','Randen + Tozai Line to Okazaki (45–60 min).'],['2:30–5:00','Kyoto Museum of Crafts and Design — arrive 2:30–3:00, stay until ~5:00.'],['Evening','Send suitcases to Osaka (see note). Dinner TBD.',1]],
-  notes:['Tonight: NOHGA front desk → HOTEL THE LEBEN OSAKA, arriving Dec 2. Keep a small bag for Dec 1–3.']},
+ {d:'2026-12-01',n:5,title:'Tofuku-ji · Arashiyama · crafts · tea',base:'Kyoto',stay:'nohgak',sum:'Compressed Kyoto day: Tofuku-ji at opening, Arashiyama, Kawai Kanjiro, craft museum, Ippodo, dinner at Trattoria Macedonia Yuki.',
+  tl:[['Before leaving','Hand suitcases to NOHGA front desk → THE LEBEN Osaka (see note).',1],['8:15 AM','Keihan Kiyomizu-Gojo → Tofukuji (2 stops).'],['8:30–9:45','Tofuku-ji at opening: Tsutenkyo first, then Hojo Garden. Autumn special viewing to Dec 6; last entry 4:00.',1],['~9:50 AM','JR Nara Line → Kyoto → JR Sagano Line to Saga-Arashiyama.'],['10:30–12:30','Arashiyama: Bamboo Grove, Tenryu-ji + Sogenchi garden, lunch there.'],['~1:30–2:15','Kawai Kanjiro\'s House (Gojozaka, near hotel). Last entry 4:30, closed Mon.'],['2:45–3:45','Kyoto Museum of Crafts and Design (taxi from Gojo ~10 min).'],['4:00–4:30','Ippodo Tea main store / Kaboku tearoom (last call 4:30).',1],['4:30–5:45','Teramachi near Nijo — Zohiko lacquer main store.'],['6:00 PM','Dinner: Trattoria Macedonia Yuki — 615 Darumacho, Nakagyo (near Kawaramachi-Nijo), +81 75-203-2227. Be on time.',1],['Late','Optional: Fushimi Inari at night (Keihan from Sanjo ~15 min; open 24 h). Keihan home to Kiyomizu-Gojo.']],
+  notes:['Suitcases: NOHGA front desk → HOTEL THE LEBEN OSAKA, arriving Dec 2. Keep a small bag for Dec 1–3.','Trattoria Macedonia Yuki is a one-chef, two-table place; dinner runs long.','Cut today: Okochi Sanso, Cloud Dragon, Togetsukyo stroll.']},
  {d:'2026-12-02',n:6,title:'Fushimi Inari · Tofuku-ji · tea',base:'Kyoto',stay:'nohgak',sum:'Early shrine walk, autumn Tofuku-ji, Kawai Kanjiro, slow Gion, Ippodo.',
   tl:[['6:30 AM','Walk to Kiyomizu-Gojo, Keihan south.'],['7:00–8:10','Fushimi Inari: Senbon Torii to Okusha. Skip the summit.'],['8:30–10:30','Tofuku-ji: Tsutenkyo, Kaizando, Hojo Garden.',1],['~10:45','Coffee — TBD.'],['11:40–1:00','Kawai Kanjiro\'s House. Go slowly.'],['1:00–2:00','Lunch — TBD.'],['2:00–3:20','Slow Higashiyama / Gion wander.'],['3:30–4:30','Ippodo Tea main store / Kaboku tearoom (last call 4:30).',1],['Evening','Pontocho / Kamo River; dinner TBD.']],
   notes:['Tsutenkyo: staff usually ask you not to stop for photos on the bridge in peak season — shoot from the side viewing areas.']},
@@ -287,13 +289,16 @@ function renderToday(sel){
     html+=`<div class="card"><h3>Trip complete</h3><p class="small muted">Okaerinasai. Remember the US customs declaration for anything over your allowance.</p></div>`;
   }
   const D=DAYS.find(x=>x.d===pick)||(sel?null:null);
-  html+=`<div><div class="kicker" style="margin:20px 0 10px">${D?'Day':'Preview a day'}</div><div class="chips" role="group" aria-label="Choose a day">${DAYS.map(x=>`<button data-day="${x.d}" aria-pressed="${D&&x.d===D.d}">${fmt(x.d).slice(5)}<span>${x.n}</span></button>`).join('')}</div></div>`;
+  html+=`<div class="daypick"><div class="kicker" style="margin:14px 0 8px">${D?'Day':'Preview a day'}</div><div class="chips" role="group" aria-label="Choose a day">${DAYS.map(x=>`<button data-day="${x.d}" aria-pressed="${D&&x.d===D.d}">${fmt(x.d).slice(5)}<span>${x.n}</span></button>`).join('')}</div></div>`;
   if(D){
     const today=PREP.filter(p=>p.due===D.d);
     if(today.length) html+=`<div class="card alert"><h3>Today's tasks</h3><ul class="check" style="margin-top:6px">${today.map(chk).join('')}</ul></div>`;
     html+=dayCard(D,true);
   }
+  const prev=document.querySelector('#v-today .chips'), keep=prev?prev.scrollLeft:0;
   $('#v-today').innerHTML=html;
+  const row=document.querySelector('#v-today .chips'), on=row&&row.querySelector('[aria-pressed="true"]');
+  if(row){row.scrollLeft=keep; if(on){const rr=row.getBoundingClientRect(),orr=on.getBoundingClientRect(); if(!prev||orr.left<rr.left+20||orr.right>rr.right-20) row.scrollLeft=Math.max(0,row.scrollLeft+(orr.left-rr.left)-(rr.width-orr.width)/2);}}
 }
 function chk(p){const d=!!store[p.id];return `<li class="${d?'done':''}"><input type="checkbox" id="c-${p.id}" data-c="${p.id}" ${d?'checked':''}><label for="c-${p.id}">${esc(p.t)}<span class="due">${fmt(p.due)}</span></label></li>`}
 
@@ -389,10 +394,10 @@ function go(){
   if(SUBS[h]){const el=document.getElementById(SUBS[h]);if(el)el.scrollIntoView();}else window.scrollTo(0,0);
 }
 function renderAll(sel){renderToday(sel);renderDays();renderStays();renderPrep();renderArrive();renderShop();renderInfo();renderGifts()}
-let selDay=null;
+let selDay=null;try{const s=sessionStorage.getItem('jp26day');if(s&&DAYS.some(x=>x.d===s))selDay=s}catch(e){}
 document.addEventListener('click',e=>{
   const tab=e.target.closest('nav.tabs button'); if(tab){location.hash=tab.dataset.v;return}
-  const day=e.target.closest('[data-day]'); if(day){selDay=day.dataset.day;renderToday(selDay);return}
+  const day=e.target.closest('[data-day]'); if(day){selDay=day.dataset.day;try{sessionStorage.setItem('jp26day',selDay)}catch(err){}renderToday(selDay);const dp=document.querySelector('.daypick'),nx=dp&&dp.nextElementSibling;if(nx){const y=window.scrollY+nx.getBoundingClientRect().top-dp.offsetHeight-8;if(y<window.scrollY)window.scrollTo(0,y)}return}
   const sh=e.target.closest('[data-show]'); if(sh){e.preventDefault();const s=stay(sh.dataset.show);$('#showJp').textContent=s.jp;$('#showEn').textContent=s.en+(s.tel?' · tel '+s.tel:'');$('#show').classList.add('on');$('#showClose').focus();return}
   if(e.target.id==='showClose'){$('#show').classList.remove('on');return}
   const cp=e.target.closest('[data-copy]'); if(cp){try{navigator.clipboard.writeText(cp.dataset.copy).then(()=>{cp.textContent='Copied'},()=>{cp.textContent='Copy blocked'})}catch(err){cp.textContent='Copy blocked'}}
@@ -400,7 +405,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){store[c]=e.target.checked;save();renderAll(selDay)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#show').classList.remove('on')});
 window.addEventListener('hashchange',go);
-renderAll();go();
+renderAll(selDay);go();
 </script>
 </body>
 </html>
